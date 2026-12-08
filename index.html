@@ -1,1 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUNAR Browser</title>
+  <style>
+    * { box-sizing: border-box; }
 
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #090b14;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .browser {
+      width: 90%;
+      max-width: 850px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 64px;
+      font-weight: bold;
+      letter-spacing: 8px;
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      color: #858ba5;
+      margin-bottom: 35px;
+    }
+
+    .search {
+      display: flex;
+      background: #171b2c;
+      border: 1px solid #343a55;
+      border-radius: 14px;
+      padding: 8px;
+      gap: 8px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 16px;
+      padding: 12px;
+    }
+
+    button {
+      background: #8b5cf6;
+      border: none;
+      color: white;
+      border-radius: 10px;
+      padding: 12px 22px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #7c3aed;
+    }
+
+    .note {
+      margin-top: 25px;
+      color: #626a85;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="browser">
+    <div class="logo">LUNAR</div>
+    <p class="subtitle">Your universe. Your browser.</p>
+
+    <form class="search" id="searchForm">
+      <input
+        id="address"
+        type="text"
+        placeholder="Search Google or enter a URL..."
+        autocomplete="off"
+      >
+      <button type="submit">Go →</button>
+    </form>
+
+    <p class="note">Explore beyond the ordinary.</p>
+  </main>
+
+  <script>
+    document.getElementById("searchForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let value = document.getElementById("address").value.trim();
+
+      if (!value) return;
+
+      let url;
+
+      if (/^https?:\/\//i.test(value)) {
+        url = value;
+      } else if (value.includes(".") && !value.includes(" ")) {
+        url = "https://" + value;
+      } else {
+        url = "https://www.google.com/search?q=" + encodeURIComponent(value);
+      }
+
+      window.location.href = url;
+    });
+  </script>
+</body>
+</html>
+
+
+
+Step 5 — Save it
